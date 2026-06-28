@@ -1,0 +1,458 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #d0e7f9; overflow: hidden; }
+
+    .page { display: none; width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+    .page.active { display: flex; flex-direction: column; }
+
+    /* ===== HALAMAN 1: COVER ===== */
+    #page-1 {
+      background: #4A6CF7;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #page-1 .bg-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block; z-index: 0;
+    }
+    #page-1 .menu-overlay {
+      position: absolute;
+      bottom: 7%;
+      left: 50%; transform: translateX(-50%);
+      z-index: 10;
+    }
+    /* ===== PIXEL BUTTON MARIO STYLE dengan TEKS ===== */
+    #page-1 .menu-btn-pixel {
+      position: relative;
+      background: #ffde59;
+      border: none;
+      border-radius: 25px;
+      box-shadow:
+        inset 6px 6px 0px 0px #FFFF8A,
+        inset -6px -6px 0px 0px #CFA000,
+        0 8px 0px #b8860b,
+        0 12px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      width: clamp(180px, 18vw, 260px);
+      height: clamp(55px, 6vw, 78px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      outline: none;
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      font-size: clamp(0.85rem, 1.8vw, 1.3rem);
+      font-weight: 900;
+      color: #4a3000;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+      animation: mario-bounce 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+    @keyframes mario-bounce {
+      0%   { transform: translateY(0px)   scaleX(1)    scaleY(1);    }
+      15%  { transform: translateY(-4px)  scaleX(0.97) scaleY(1.04); }
+      35%  { transform: translateY(-12px) scaleX(0.95) scaleY(1.08); }
+      50%  { transform: translateY(-14px) scaleX(0.95) scaleY(1.08); }
+      65%  { transform: translateY(-8px)  scaleX(0.97) scaleY(1.04); }
+      80%  { transform: translateY(-1px)  scaleX(1.04) scaleY(0.96); }
+      90%  { transform: translateY(0px)   scaleX(1.06) scaleY(0.94); }
+      95%  { transform: translateY(-2px)  scaleX(1.02) scaleY(0.99); }
+      100% { transform: translateY(0px)   scaleX(1)    scaleY(1);    }
+    }
+    #page-1 .menu-btn-pixel:hover {
+      filter: brightness(1.1);
+      box-shadow:
+        inset 6px 6px 0px 0px #FFFF8A,
+        inset -6px -6px 0px 0px #CFA000,
+        0 8px 0px #b8860b,
+        0 0 24px 8px rgba(255,220,0,0.6);
+    }
+    #page-1 .menu-btn-pixel:active {
+      animation: none;
+      transform: translateY(6px) scaleX(1.05) scaleY(0.92);
+      box-shadow:
+        inset 4px 4px 0px 0px #FFFF8A,
+        inset -3px -3px 0px 0px #CFA000,
+        0 2px 0px #b8860b;
+    }
+
+    /* ===== HALAMAN 2: MENU UTAMA ===== */
+    #page-2 {
+      position: relative;
+      overflow: hidden;
+      background: #eef3fc;
+    }
+    #page-2 .bg-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block; z-index: 0;
+    }
+    /*
+      LABEL tombol menu — pill transparan dengan border coklat
+      Posisi di bawah masing-masing ikon, diatur absolute per tombol
+      Gunakan pointer-events:all agar bisa diklik
+    */
+    #page-2 .menu-label-btn {
+      position: absolute;
+      z-index: 10;
+      cursor: pointer;
+      background: rgba(255,255,255,0.92);
+      border: 2.5px solid #8B5E3C;
+      border-radius: 50px;
+      padding: 10px 0;
+      font-weight: 900;
+      font-size: clamp(0.7rem, 1.2vw, 1rem);
+      color: #8B5E3C;
+      letter-spacing: 1.5px;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      box-shadow: 0 4px 0 #8B5E3C;
+      transition: all 0.15s;
+      /* Lebar tiap tombol ~14% layar, tengah di atas ikon */
+      width: 14%;
+    }
+    #page-2 .menu-label-btn:hover {
+      background: #8B5E3C;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 0 #5a3a1a;
+    }
+    #page-2 .menu-label-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0 #8B5E3C;
+    }
+
+    /*
+      POSISI TOMBOL — disesuaikan dengan posisi label di gambar bg_menu.png
+      Dari screenshot: label berada di ~69% dari atas (bottom ~28%)
+      Horizontal center masing-masing ikon (dari kiri):
+        Beranda   : center ~14%
+        Tujuan    : center ~31%
+        Materi    : center ~50%
+        Praktikum : center ~69%
+        Quiz      : center ~86%
+    */
+    #page-2 .btn-beranda   { bottom: 27%; left: 7%;  }
+    #page-2 .btn-tujuan    { bottom: 27%; left: 24%; }
+    #page-2 .btn-materi    { bottom: 27%; left: 43%; }
+    #page-2 .btn-praktikum { bottom: 27%; left: 62%; }
+    #page-2 .btn-quiz      { bottom: 27%; left: 79%; }
+
+    /* Tombol navigasi panah halaman 2 */
+    #page-2 .nav-arrow {
+      position: absolute;
+      bottom: 5%;
+      background: #8fc2f2;
+      border: 4px solid #fff;
+      border-radius: 50%;
+      width: clamp(55px, 7vw, 88px);
+      height: clamp(55px, 7vw, 88px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 20;
+      box-shadow: 0 6px 0 #5b9bd5, 0 10px 15px rgba(0,0,0,0.2);
+      transition: all .15s;
+    }
+    #page-2 .nav-arrow:hover { background: #aadaff; transform: translateY(-4px); }
+    #page-2 .nav-arrow:active { transform: translateY(6px); box-shadow: 0 0px 0 #5b9bd5; }
+    #page-2 .nav-arrow.left { left: 4%; }
+    #page-2 .nav-arrow.right { right: 4%; }
+    #page-2 .nav-arrow svg { width: clamp(28px, 4vw, 44px); height: clamp(28px, 4vw, 44px); fill: white; }
+
+    /* ===== SHARED: BLUE PAGE STYLE ===== */
+    .blue-page { background: #4A6CF7; align-items: center; justify-content: center; }
+
+    .header-box { background: #FFDE59; border: 4px solid #000; border-radius: 20px; padding: 10px 40px; margin-bottom: 25px; display: inline-block; }
+    .header-box h1 { color: #000; margin: 0; font-size: 2.2rem; font-family: 'Comic Sans MS', cursive; }
+    .content-box { background: white; border: 4px solid #000; border-radius: 25px; padding: 35px; font-size: 1.3rem; line-height: 1.6; color: #333; }
+    .bubble { background: white; padding: 18px 22px; border-radius: 20px; margin-bottom: 15px; font-size: 1.1rem; border: 3px solid #000; line-height: 1.4; font-family: 'Comic Sans MS', cursive; }
+    .cell-image { width: 100%; max-width: 260px; border: 5px solid #000; border-radius: 40px; background: #fff; }
+
+    .nav-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .nav-btn-round {
+      background: #5b9bd5; border: none; width: 60px; height: 60px;
+      border-radius: 50%; font-size: 1.6rem; cursor: pointer; color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,.25); transition: all .15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-btn-round:hover { background: #4a8bc4; transform: scale(1.08); }
+    .nav-btn-round:active { transform: scale(0.93); }
+
+    .home-btn-abs {
+      position: absolute; top: -55px; right: 0;
+      font-size: 1.5rem; background: #FFDE59; border: 3px solid #000;
+      border-radius: 15px; cursor: pointer; padding: 5px 14px;
+    }
+
+    /* ===== LAB CONTAINER ===== */
+    .lab-page { background: #d0e7f9; align-items: center; justify-content: center; }
+    .lab-container {
+      width: 98%; max-width: 1050px; height: 96vh; max-height: 760px;
+      background: radial-gradient(circle at 80% 20%, #f0f7fc, #e1f0fa);
+      border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      border: 3px solid #fff; padding: 12px 15px;
+      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+    }
+    .lab-header-bar { display: flex; justify-content: space-between; align-items: center; }
+    .logo-tag { background: #0c4a8a; color: #fff; padding: 5px 14px; font-weight: bold; border-radius: 18px 0 18px 0; font-size: 0.85rem; }
+    .home-circle { background: #4caf50; border: none; font-size: 1.1rem; width: 36px; height: 36px; border-radius: 50%; color: white; cursor: pointer; }
+    .step-badge-big { background: #0191b4; color: white; font-size: 2rem; font-weight: bold; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .step-title-row h1 { font-size: 1.4rem; color: #093766; }
+    .step-title-row p { font-size: 0.85rem; color: #455a64; margin-top: 2px; line-height: 1.3; }
+    .highlight { color: #00bcd4; font-weight: bold; }
+    .tips-top { background: #fff; border: 1px solid #b2ebf2; border-radius: 8px; padding: 7px 10px; font-size: 0.75rem; color: #37474f; margin-bottom: 8px; }
+    .main-row { display: flex; gap: 12px; flex: 1; min-height: 0; overflow: hidden; }
+    .left-col { flex: 1.7; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .right-col { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+    /* FIX: panel-box di kolom kiri sebelumnya tidak ikut melebar mengisi
+       tinggi .main-row, sehingga muncul area kosong besar di bawahnya.
+       Sekarang dibuat flex column agar mengisi tinggi yang tersedia, dan
+       info-check/info-alert "ditempel" ke bawah supaya tidak ada lagi
+       jarak kosong yang aneh. */
+    .left-col .panel-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .left-col .panel-box .flow-table { flex-shrink: 0; }
+    .left-col .panel-box .info-check,
+    .left-col .panel-box .info-alert {
+      margin-top: auto;
+    }
+    .left-col .panel-box .steps-flow-v { flex: 1; overflow-y: auto; }
+
+    .panel-box { background: #fff; border: 2px solid #b2ebf2; border-radius: 12px; padding: 22px 12px 10px; position: relative; margin-top: 10px; overflow: hidden; }
+    .ptag { position: absolute; top: -11px; left: 12px; font-size: 0.7rem; font-weight: bold; color: white; padding: 2px 10px; border-radius: 4px; }
+    .ptag.cyan { background: #00acc1; }
+    .ptag.blue { background: #0288d1; }
+    .ptag.teal { background: #0097a7; }
+    .flow-table { display: flex; align-items: flex-start; gap: 4px; }
+    .flow-cell { flex: 1; text-align: center; position: relative; padding: 3px; border-radius: 10px; transition: background .25s, box-shadow .25s; }
+    .flow-cell.done { background: #e0f7fa; box-shadow: 0 0 0 2px #00acc1 inset; }
+    .flow-arr { color: #00bcd4; font-size: 1.1rem; padding-top: 30px; }
+    .flow-sub { position: absolute; top: 5px; left: 5px; background: #00acc1; color: white; font-size: 0.65rem; width: 16px; height: 16px; border-radius: 50%; line-height: 16px; text-align: center; }
+    .flow-cell.done .flow-sub { background: #2e7d32; }
+    .flow-cell.done .flow-sub::after { content: ' ✓'; }
+    .flow-icon { font-size: 2rem; height: 65px; display: flex; align-items: center; justify-content: center; background: #f4fbfd; border-radius: 8px; margin-bottom: 6px; transition: background .25s; }
+    .flow-cell.done .flow-icon { background: #c8f3e6; }
+    .flow-cell p { font-size: 0.68rem; color: #546e7a; line-height: 1.2; }
+    .flow-cell.done p { color: #00695c; font-weight: bold; }
+    .instr-bub { background: #fff; border-radius: 10px; padding: 9px 10px; border-left: 4px solid #00bcd4; margin-bottom: 10px; }
+    .instr-bub h3 { font-size: 0.72rem; color: #00bcbe; margin-bottom: 2px; }
+    .instr-bub p { font-size: 0.72rem; color: #455a64; }
+    .drop-zone-box { border: 2px dashed #b0bec5; background: #fafafa; border-radius: 8px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #78909c; cursor: pointer; transition: all .2s; text-align: center; padding: 10px; }
+    .drop-zone-box.dragover { background: #e1f5fe; border-color: #0288d1; }
+    .drop-zone-box.shake { animation: dz-shake .45s ease; border-color: #e53935; background: #fff0ef; }
+    @keyframes dz-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .drop-zone-box .dz-icon { font-size: 2rem; opacity: .6; margin-bottom: 5px; }
+    .drop-zone-box p { font-size: 0.78rem; }
+    .info-check { background: #e0f2f1; border-radius: 8px; padding: 7px 10px; margin-top: 8px; font-size: 0.72rem; color: #004d40; line-height: 1.3; }
+    .info-alert { background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 8px; padding: 7px 10px; margin-top: 8px; font-size: 0.72rem; color: #e65100; line-height: 1.3; }
+    .footer-bar-lab { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    .inv-panel { flex: 1; background: white; border: 2px solid #b2ebf2; border-radius: 10px; padding: 14px 8px 8px; position: relative; }
+    .inv-grid { display: flex; gap: 4px; justify-content: space-around; }
+    .inv-item { text-align: center; cursor: grab; padding: 4px; border: 2px solid transparent; border-radius: 6px; transition: background .2s, border-color .2s, opacity .2s, transform .15s; position: relative; }
+
+    /* Item yang sedang TIDAK relevan untuk langkah ini (dekoratif/pengganggu) */
+    .inv-item.locked { cursor: not-allowed; opacity: .35; }
+
+    /* Item bagian dari urutan, tapi belum waktunya diseret */
+    .inv-item.pending { opacity: .55; }
+
+    /* Item yang sedang ditunggu untuk diseret sekarang */
+    .inv-item.current {
+      opacity: 1;
+      border-color: #00bcd4;
+      background: #e0f7fa;
+      box-shadow: 0 0 0 3px rgba(0,188,212,.25);
+      animation: inv-pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes inv-pulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Item yang sudah berhasil dipakai */
+    .inv-item.done { opacity: .4; cursor: default; }
+    .inv-item.done .inv-icon-box::after { content: '✓'; position:absolute; top:-4px; right:-4px; background:#2e7d32; color:#fff; font-size:0.6rem; width:14px; height:14px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+    .inv-item:not(.locked):not(.done):hover { background: #f0fbfc; border-color: #b2ebf2; }
+    .inv-icon-box { font-size: 1.5rem; background: #f5fafd; width: 40px; height: 40px; line-height: 40px; border-radius: 6px; margin: 0 auto 3px; border: 1px solid #e0f7fa; text-align: center; position: relative; }
+    .inv-label { font-size: 0.6rem; font-weight: 600; color: #546e7a; display: block; }
+    .tips-pill { background: #e0f7fa; border: 1px solid #b2ebf2; border-radius: 8px; padding: 7px; font-size: 0.68rem; color: #006064; line-height: 1.3; flex: 1; }
+    .btn-nav-lab { background: white; border: 2px solid #0288d1; color: #0288d1; padding: 8px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .btn-nav-lab:hover { background: #0288d1; color: white; }
+    .btn-nav-lab.primary { background: #0288d1; color: white; }
+    .btn-nav-lab.primary:hover { background: #01579b; }
+    .btn-nav-lab:disabled { background: #ccc; border-color: #ccc; color: #999; cursor: not-allowed; }
+    .workspace-grid { display: flex; gap: 12px; flex: 1; min-height: 0; overflow: hidden; }
+    .left-panel-lab { flex: 1.5; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .right-panel-lab { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .right-panel-lab .drop-zone-full { flex: 1; }
+    .steps-flow-v { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+    .step-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 2px solid #b2ebf2; background: white; opacity: .5; transition: all .3s; }
+    .step-item.active { opacity: 1; border-color: #00acc1; background: #e0f7fa; }
+    .step-item.complete { opacity: 1; border-color: #2e7d32; background: #e8f5e9; }
+    .step-num { background: #0288d1; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; flex-shrink: 0; }
+    .step-item.complete .step-num { background: #2e7d32; }
+    .step-item p { font-size: 0.75rem; color: #455a64; line-height: 1.3; }
+    .step-item.active p { color: #093766; }
+    .step-arrow { text-align: center; font-size: 1rem; color: #00acc1; }
+    .alert-box { background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 8px; padding: 8px; margin-top: 10px; }
+    .alert-box p { font-size: 0.72rem; color: #e65100; line-height: 1.3; }
+    .alert-box.yellow { background: #fffde7; border-color: #fff59d; }
+    .alert-box.yellow p { color: #f57f17; }
+    .drop-zone-full { border: 2px dashed #b0bec5; background: #fafafa; border-radius: 8px; flex: 1; position: relative; display: flex; align-items: center; justify-content: center; color: #78909c; cursor: pointer; overflow: hidden; }
+    .drop-zone-full.dragover { background: #e1f5fe; border-color: #0288d1; }
+    .drop-zone-full .placeholder-text { text-align: center; }
+    .drop-zone-full .placeholder-text p { font-size: 0.8rem; margin-top: 5px; }
+    .inv-row { display: flex; gap: 5px; background: white; border: 2px solid #b2ebf2; border-radius: 10px; padding: 14px 8px 8px; position: relative; }
+
+    /* QUIZ */
+    .quiz-page { background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); align-items: center; justify-content: center; }
+    .quiz-container { width: 85%; max-width: 850px; background: white; border-radius: 20px; padding: 35px; box-shadow: 0 15px 40px rgba(0,0,0,.3); }
+    .quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+    .home-btn-q { background: #1565c0; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; color: white; font-size: 1rem; }
+    .question-box { background: #1565c0; color: white; border-radius: 12px; padding: 20px 25px; margin-bottom: 25px; }
+    .question-box h2 { font-size: 1rem; line-height: 1.5; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+    .option-btn { background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 14px 16px; text-align: left; cursor: pointer; font-size: 0.9rem; color: #333; transition: all .2s; }
+    .option-btn:hover { border-color: #1565c0; background: #e3f2fd; }
+    .option-btn.correct { border-color: #2e7d32; background: #e8f5e9; color: #2e7d32; font-weight: bold; }
+    .option-btn.wrong { border-color: #c62828; background: #ffebee; color: #c62828; }
+    .quiz-footer-bar { display: flex; justify-content: space-between; align-items: center; }
+    .btn-quiz-nav { background: #1565c0; color: white; border: none; border-radius: 50%; width: 46px; height: 46px; cursor: pointer; font-size: 1.1rem; }
+    .quiz-result { text-align: center; font-size: 1.1rem; color: #546e7a; font-weight: bold; }
+
+    .page-progress {
+      position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,.5); color: white; padding: 3px 12px;
+      border-radius: 20px; font-size: 0.7rem; z-index: 999; pointer-events: none;
+    }
+
+    /* =========================================================
+   REVISI FINAL: TOMBOL DIPATENKAN & KONTEN LEBIH BESAR
+   ========================================================= */
+
+/* 1. Lepaskan ikatan container agar tombol bisa menempel ke layar utama */
+.blue-page > div {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  height: 100% !important;
+  width: 90% !important;
+  max-width: 1200px !important;
+  padding: 0 !important;
+}
+
+/* 2. Patenkan Tombol Beranda di Kanan Atas Layar */
+.home-btn-abs {
+  position: absolute !important;
+  top: 25px !important;
+  right: 30px !important;
+  z-index: 100 !important;
+  font-size: 1.6rem !important;
+  padding: 8px 18px !important;
+}
+
+/* 3. Patenkan Tombol Navigasi di Kiri & Kanan Bawah Layar */
+.blue-page .nav-controls {
+  position: absolute !important;
+  bottom: 35px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 90% !important;
+  max-width: 1100px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  z-index: 100 !important;
+  margin: 0 !important;
+}
+
+/* 4. Beri ruang di tengah dan atur jarak gambar-teks */
+.blue-page > div > div[style*="display:flex"] {
+  width: 100% !important;
+  gap: 50px !important;
+  align-items: center !important;
+}
+
+/* 5. Kembalikan ukuran gambar agar besar dan lega */
+.cell-image, 
+#page-3 img {
+  max-width: 100% !important;
+  width: clamp(280px, 35vw, 450px) !important;
+  max-height: 60vh !important;
+  object-fit: contain !important;
+  border-width: 6px !important;
+}
+
+/* 6. Besarkan teks Judul, Bubble, dan List (nyaman dibaca) */
+.blue-page h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem) !important;
+  margin-bottom: 30px !important;
+}
+.bubble {
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem) !important;
+  padding: 22px 28px !important;
+  margin-bottom: 20px !important;
+  border-width: 4px !important;
+}
+.blue-page div[style*="background:#FFDE59"] {
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem) !important;
+  padding: 30px 40px !important;
+}
+.blue-page ol li {
+  margin-bottom: 15px !important;
+  line-height: 1.6 !important;
+}
+
+/* =========================================================
+   MENYAMAKAN DESAIN TOMBOL NAVIGASI DENGAN HALAMAN 2
+   ========================================================= */
+
+.nav-btn-round {
+  background: #8fc2f2 !important;
+  border: 4px solid #fff !important;
+  border-radius: 50% !important;
+  width: clamp(55px, 7vw, 75px) !important;
+  height: clamp(55px, 7vw, 75px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  color: white !important;
+  
+  /* Supaya icon panahnya rapi di tengah */
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem) !important;
+  padding-bottom: 4px !important; 
+  
+  /* Efek 3D timbul sama seperti tombol Halaman 2 */
+  box-shadow: 0 6px 0 #5b9bd5, 0 10px 15px rgba(0,0,0,0.2) !important;
+  transition: all .15s !important;
+}
+
+/* Efek saat kursor diarahkan (Hover) */
+.nav-btn-round:hover {
+  background: #aadaff !important;
+  transform: translateY(-4px) !important;
+}
+
+/* Efek saat tombol diklik (ditekan ke bawah) */
+.nav-btn-round:active {
+  transform: translateY(6px) !important;
+  box-shadow: 0 0px 0 #5b9bd5 !important;
+}
+

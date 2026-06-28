@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Laboratorium Mitosis - DIVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-progress" id="pageProgress">Halaman 1 / 29</div>
+
+<div class="page active" id="page-1">
+  <img class="bg-img" src="bg_cover.png" alt="Cover">
+  <div class="menu-overlay">
+    <button class="menu-btn-pixel" id="menuBtn" onclick="menuClick(event)">MENU</button>
+  </div>
+</div>
+
+<div class="page" id="page-2">
+  <img class="bg-img" src="bg_menu.png" alt="Menu Utama">
+
+  <button class="menu-label-btn btn-beranda"   onclick="goTo(1)">BERANDA</button>
+  <button class="menu-label-btn btn-tujuan"    onclick="goTo(3)">TUJUAN</button>
+  <button class="menu-label-btn btn-materi"    onclick="goTo(4)">MATERI</button>
+  <button class="menu-label-btn btn-praktikum" onclick="goTo(12)">PRAKTIKUM</button>
+  <button class="menu-label-btn btn-quiz"      onclick="goTo(25)">QUIZ</button>
+
+  <button class="nav-arrow left" onclick="prevPage()">
+    <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+  </button>
+  <button class="nav-arrow right" onclick="nextPage()">
+    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+  </button>
+</div>
+
+<div class="page blue-page" id="page-3">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:#fff;font-size:2.5rem;text-align:center;margin-bottom:25px;font-family:Arial;">Tujuan Pembelajaran</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;display:flex;justify-content:center;">
+        <img src="mitosis.png" alt="Mitosis" style="width:100%;max-width:250px;border-radius:20px;border:5px solid white;">
+      </div>
+      <div style="flex:1;background:#FFDE59;color:#333;padding:25px;border-radius:20px;font-size:0.95rem;">
+        <ol style="padding-left:20px;">
+          <li style="margin-bottom:12px;line-height:1.4;">Peserta didik dapat menjelaskan konsep mitosis pada sel tumbuhan</li>
+          <li style="margin-bottom:12px;line-height:1.4;">Peserta didik dapat menyusun langkah pembuatan preparat segar</li>
+          <li style="margin-bottom:12px;line-height:1.4;">Peserta didik dapat mengamati fase-fase mitosis pada ujung akar bawang merah</li>
+          <li style="margin-bottom:12px;line-height:1.4;">Peserta didik dapat menganalisis hasil pengamatan sel</li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn-round" onclick="prevPage()">◀</button>
+      <button class="nav-btn-round" onclick="nextPage()">▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-4" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:800px;position:relative;text-align:center;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <div class="header-box"><h1>APA ITU MITOSIS?</h1></div>
+    <div class="content-box">
+      <p>Mitosis adalah proses pembelahan sel di mana satu sel induk membelah menjadi dua sel anak yang identik secara genetik, dengan jumlah kromosom yang sama seperti sel induknya.</p>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn-round" onclick="prevPage()">◀</button>
+      <button class="nav-btn-round" onclick="nextPage()">▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-5">
+  <div style="width:90%;max-width:800px;position:relative;text-align:center;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3.2rem;line-height:1.2;text-transform:uppercase;margin-bottom:50px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">MARI KITA MELIHAT<br>TAHAP-TAHAP MITOSIS</h1>
+    <div class="nav-controls">
+      <button class="nav-btn-round" onclick="prevPage()">◀</button>
+      <button class="nav-btn-round" onclick="nextPage()">▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-6" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">INTERPHASE</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;display:flex;flex-direction:column;gap:15px;">
+        <div class="bubble">Sel bertambah besar dan menggandakan DNA-nya untuk mempersiapkan pembelahan sel.</div>
+        <div class="bubble">Fase ini terjadi sebelum mitosis dimulai</div>
+      </div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="interphase.png" alt="Interphase" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-7" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">PROPHASE</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;"><div class="bubble">Kromosom (materi genetik) memadat (menggulung dengan rapat) dan nukleolus menghilang</div></div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="prophase.png" alt="Prophase" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-8" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">METAPHASE</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;"><div class="bubble">Kromosom berjajar di tengah sel dan melekat pada mikrotubulus sebagai persiapan untuk terpisah.</div></div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="metaphase.png" alt="Metaphase" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-9" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">ANAPHASE</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;display:flex;flex-direction:column;gap:15px;">
+        <div class="bubble">Kromatid berpisah dan bergerak ke ujung-ujung sel yang berlawanan.</div>
+        <div class="bubble">Tahap ini memastikan bahwa setiap sel mengandung kromosom yang identik setelah pembelahan.</div>
+      </div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="Anaphase.png" alt="Anaphase" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-10" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">TELOPHASE</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;display:flex;flex-direction:column;gap:15px;">
+        <div class="bubble">Dua inti sel baru terbentuk di sekitar masing-masing kumpulan kromosom.</div>
+        <div class="bubble">Kromosom kembali mengendur dan sel mulai memisahkan diri satu sama lain.</div>
+      </div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="Telophase.png" alt="Telophase" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page blue-page" id="page-11" style="font-family:'Comic Sans MS',cursive;">
+  <div style="width:90%;max-width:900px;position:relative;padding-top:50px;">
+    <button class="home-btn-abs" onclick="goTo(2)">🏠</button>
+    <h1 style="color:white;font-size:3rem;text-transform:uppercase;margin:0 0 20px;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;">CYTOKINESIS</h1>
+    <div style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;"><div class="bubble">Sitoplasma sel induk membelah untuk membentuk dua sel anak yang identik.</div></div>
+      <div style="flex:1;display:flex;justify-content:center;"><img src="Cytokinesis.png" alt="Cytokinesis" class="cell-image"></div>
+    </div>
+    <div class="nav-controls"><button class="nav-btn-round" onclick="prevPage()">◀</button><button class="nav-btn-round" onclick="nextPage()">▶</button></div>
+  </div>
+</div>
+
+<div class="page" id="page-12" style="background:#2d3fe0;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+  <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.18;pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="hex12" x="0" y="0" width="80" height="92" patternUnits="userSpaceOnUse">
+        <polygon points="40,2 78,22 78,62 40,82 2,62 2,22" fill="none" stroke="#fff" stroke-width="2"/>
+        <polygon points="40,52 78,72 78,112 40,132 2,112 2,72" fill="none" stroke="#fff" stroke-width="2"/>
+        <polygon points="80,2 118,22 118,62 80,82 42,62 42,22" fill="none" stroke="#fff" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hex12)"/>
+  </svg>
+
+  <button onclick="goTo(2)" style="position:absolute;top:18px;right:18px;background:#ccff00;border:none;border-radius:14px;width:54px;height:54px;cursor:pointer;font-size:1.5rem;z-index:10;box-shadow:0 4px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;">🏠</button>
+
+  <div style="width:88%;max-width:1050px;background:#1a2ecc;border-radius:22px;padding:40px 44px;position:relative;display:flex;align-items:center;gap:36px;min-height:380px;box-shadow:0 8px 32px rgba(0,0,0,.25);">
+    <div style="flex:1.1;">
+      <h1 style="font-size:clamp(2rem,4vw,3.2rem);color:#fff;font-weight:900;line-height:1.15;margin-bottom:8px;">VIRTUAL LAB</h1>
+      <h2 style="font-size:clamp(1.5rem,3vw,2.6rem);color:#fff;font-weight:800;margin-bottom:36px;">PRAKTIKUM MITOSIS</h2>
+      <button onclick="goTo(13)" style="
+        font-family:'Press Start 2P','Courier New',monospace;
+        font-size:clamp(1.1rem,2.2vw,1.6rem);
+        font-weight:900;
+        color:#0d2a4a;
+        background:#00e8c6;
+        border:4px solid #fff;
+        border-radius:0;
+        padding:14px 44px;
+        cursor:pointer;
+        letter-spacing:4px;
+        box-shadow:inset -4px -4px 0 #00a38c, inset 4px 4px 0 #80fff0, 0 6px 0 #007a69;
+        outline:none;
+        image-rendering:pixelated;
+        position:relative;
+      ">START</button>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:0;position:relative;">
+      <div style="border-radius:18px;overflow:hidden;width:100%;max-width:400px;height:230px;border:3px solid rgba(255,255,255,.3);box-shadow:0 4px 18px rgba(0,0,0,.3);">
+        <img src="https://images.unsplash.com/photo-1576319155264-99536e0be1ee?auto=format&fit=crop&w=700&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Lab">
+      </div>
+      <div style="position:absolute;bottom:-30px;right:-20px;font-size:5.5rem;transform:scaleX(-1);filter:drop-shadow(2px 4px 6px rgba(0,0,0,.3));">🧤</div>
+      <div style="position:absolute;bottom:-30px;right:60px;font-size:4.5rem;filter:drop-shadow(2px 4px 6px rgba(0,0,0,.3));">🧤</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;">
+    <button onclick="prevPage()" style="background:rgba(255,255,255,.22);border:2.5px solid rgba(255,255,255,.6);border-radius:50%;width:48px;height:48px;cursor:pointer;color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;">‹</button>
+    <button onclick="nextPage()" style="background:rgba(255,255,255,.22);border:2.5px solid rgba(255,255,255,.6);border-radius:50%;width:48px;height:48px;cursor:pointer;color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;">›</button>
+  </div>
+</div>
+
+<div class="page" id="page-13" style="background:#6ea8ff;align-items:center;justify-content:center;position:relative;">
+  <button style="position:absolute;top:20px;right:20px;background:#ccff23;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem;" onclick="goTo(2)">🏠</button>
+  <div style="display:flex;flex-direction:column;align-items:center;width:90%;max-width:900px;">
+    <div style="background:#0d47a1;border:4px solid #fff;border-radius:20px;padding:12px 50px;margin-bottom:25px;"><h1 style="font-size:2rem;color:#fff;">Petunjuk Penggunaan</h1></div>
+    <div style="display:flex;gap:20px;width:100%;">
+      <div style="background:#fff;border-radius:24px;flex:1;padding:25px 20px 20px;display:flex;flex-direction:column;align-items:center;position:relative;min-height:260px;">
+        <div style="position:absolute;top:15px;left:15px;background:#1565c0;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">1</div>
+        <div style="width:110px;height:110px;border-radius:50%;border:3px dashed #b0d4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:3rem;">👆</div>
+        <p style="font-size:1.05rem;font-weight:bold;color:#1a365d;text-align:center;">Klik menu atau tombol untuk memilih.</p>
+      </div>
+      <div style="background:#fff;border-radius:24px;flex:1;padding:25px 20px 20px;display:flex;flex-direction:column;align-items:center;position:relative;min-height:260px;">
+        <div style="position:absolute;top:15px;left:15px;background:#1565c0;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">2</div>
+        <div style="width:110px;height:110px;border-radius:50%;border:3px dashed #b0d4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:3rem;">🖱️</div>
+        <p style="font-size:1.05rem;font-weight:bold;color:#1a365d;text-align:center;">Drag and drop alat/bahan ke tempat yang tersedia.</p>
+      </div>
+      <div style="background:#fff;border-radius:24px;flex:1;padding:25px 20px 20px;display:flex;flex-direction:column;align-items:center;position:relative;min-height:260px;">
+        <div style="position:absolute;top:15px;left:15px;background:#1565c0;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">3</div>
+        <div style="width:110px;height:110px;border-radius:50%;border:3px dashed #b0d4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:3rem;">✅</div>
+        <p style="font-size:1.05rem;font-weight:bold;color:#1a365d;text-align:center;">Gunakan tombol bantuan jika membutuhkan.</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:25px;display:flex;gap:15px;">
+    <button onclick="prevPage()" style="background:#a3c9ff;border:3px solid #fff;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:1.2rem;">‹</button>
+    <button onclick="nextPage()" style="background:#a3c9ff;border:3px solid #fff;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:1.2rem;">›</button>
+  </div>
+</div>
+
+<div class="page" id="page-14" style="background:linear-gradient(180deg,#fff 0%,#b3e5fc 100%);padding:18px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="background:#fffde7;border:2px solid #fbc02d;padding:6px 12px;border-radius:8px;font-weight:bold;transform:rotate(-3deg);color:#f57f17;font-size:0.9rem;">Langkah 1</div>
+    <div style="text-align:center;flex:1;padding:0 20px;"><h1 style="font-size:2.2rem;color:#0d47a1;">PERSIAPAN</h1><p style="color:#1565c0;font-size:0.85rem;">Pastikan semua alat bersih dan bahan siap digunakan.</p></div>
+    <div style="font-size:3rem;">🔬</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-bottom:15px;">
+    <div style="background:rgba(255,255,255,.85);border-radius:15px;padding:18px;position:relative;border:3px solid #1976d2;">
+      <div style="position:absolute;top:-14px;left:18px;padding:2px 14px;color:#fff;border-radius:6px;font-size:1rem;font-weight:bold;background:#1976d2;">ALAT:</div>
+      <div style="display:flex;justify-content:space-around;align-items:flex-end;padding-top:14px;">
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🔬</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Mikroskop</div></div>
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🔲</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Kaca objek</div></div>
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🥢</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Pinset</div></div>
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🔪</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Silet</div></div>
+        <div style="text-align:center;flex:1;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">💧</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Pipet</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.85);border-radius:15px;padding:18px;position:relative;border:3px solid #388e3c;">
+      <div style="position:absolute;top:-14px;left:18px;padding:2px 14px;color:#fff;border-radius:6px;font-size:1rem;font-weight:bold;background:#388e3c;">BAHAN:</div>
+      <div style="display:flex;justify-content:space-around;align-items:flex-end;padding-top:14px;">
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🧅</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Akar bawang</div></div>
+        <div style="text-align:center;flex:1;border-right:1px dashed #b0bec5;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">💧</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Aquades</div></div>
+        <div style="text-align:center;flex:1;padding:0 5px;"><div style="font-size:2.2rem;margin-bottom:8px;">🧪</div><div style="font-size:0.72rem;font-weight:bold;color:#37474f;">Asetokarmin</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <button onclick="prevPage()" style="background:#fff;border:2px solid #0d47a1;border-radius:50%;width:42px;height:42px;font-size:1rem;cursor:pointer;">⬅️</button>
+    <div style="background:#fffde7;border:2px solid #fff59d;border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:10px;flex:1;">
+      <div style="background:#fbc02d;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">💡</div>
+      <div style="font-size:0.8rem;color:#5d4037;"><strong>Tips:</strong> Pastikan semua alat bersih dan bahan siap digunakan.</div>
+    </div>
+    <button onclick="nextPage()" style="background:#fff;border:2px solid #0d47a1;border-radius:50%;width:42px;height:42px;font-size:1rem;cursor:pointer;">➡️</button>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-15">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div class="logo-tag">🧪 LAB VIRTUAL</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div><div class="step-title-row"><div class="step-badge-big">1</div><div><h1 style="font-size:1.4rem;color:#093766;">Pemotongan ujung akar</h1><p style="font-size:0.85rem;color:#455a64;">Potong ujung akar <span class="highlight">(± 1–2 mm)</span> dari bawang merah yang akarnya masih muda dan aktif membelah.</p></div></div></div>
+    <div class="main-row">
+      <div class="left-col"><div class="panel-box"><div class="ptag cyan"></div><div class="flow-table"><div class="flow-cell" id="flowcell15-1"><div class="flow-sub">1</div><div class="flow-icon">🧅</div><p>Pilih bawang merah dengan akar muda.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell15-2"><div class="flow-sub">2</div><div class="flow-icon">🔪</div><p>Potong ujung akar (± 1–2 mm).</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell15-3"><div class="flow-sub">3</div><div class="flow-icon">🌾</div><p>Ujung akar siap digunakan.</p></div></div><div class="info-check" id="status15">Langkah saat ini: <strong>seret 🧅 Bawang Merah ke area kerja</strong></div></div></div>
+      <div class="right-col"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p><strong>Drag</strong> alat & bahan satu per satu, sesuai urutan!</p></div><div class="panel-box" style="flex:1;display:flex;flex-direction:column;"><div class="ptag blue"></div><div class="drop-zone-box" id="dz15" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop15(event)"><div class="dz-icon">📥</div><p>Drag item ke sini</p></div></div></div>
+    </div>
+    <div class="footer-bar-lab">
+      <button class="btn-nav-lab" onclick="prevPage()">⬅️ KEMBALI</button>
+      <div class="inv-panel"><div class="ptag teal">ALAT &amp; BAHAN</div><div class="inv-grid"><div class="inv-item" id="i15-bawang" data-item="bawang" draggable="true" ondragstart="event.dataTransfer.setData('text','bawang')"><div class="inv-icon-box">🧅</div><span class="inv-label">Bawang Merah</span></div><div class="inv-item" id="i15-silet" data-item="silet" draggable="true" ondragstart="event.dataTransfer.setData('text','silet')"><div class="inv-icon-box">🔪</div><span class="inv-label">Silet</span></div><div class="inv-item" id="i15-pinset" data-item="pinset"><div class="inv-icon-box">🥢</div><span class="inv-label">Pinset</span></div><div class="inv-item" id="i15-kaca" data-item="kaca"><div class="inv-icon-box">🔲</div><span class="inv-label">Kaca Objek</span></div><div class="inv-item" id="i15-tisu" data-item="tisu"><div class="inv-icon-box">🧻</div><span class="inv-label">Tisu</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;"><div class="tips-pill">💡 Pastikan pemotongan hanya ± 1-2 mm dari ujung akar.</div><button class="btn-nav-lab primary" id="btn15next" onclick="nextPage()" disabled>LANJUT ➡️</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-16">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div class="logo-tag">🧪 LAB VIRTUAL</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div><div class="step-title-row"><div class="step-badge-big">2</div><div><h1 style="font-size:1.4rem;color:#093766;">Fiksasi</h1><p style="font-size:0.85rem;color:#455a64;">Rendam dalam <span class="highlight">HCl 1N</span> selama <span class="highlight">10 menit</span>.</p></div></div><div class="tips-top">💡 Pastikan semua ujung akar terendam sempurna agar fiksasi merata.</div></div>
+    <div class="main-row">
+      <div class="left-col"><div class="panel-box"><div class="ptag cyan"></div><div class="flow-table"><div class="flow-cell" id="flowcell16-1"><div class="flow-sub">1</div><div class="flow-icon">🥛</div><p>Siapkan larutan HCl 1N.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell16-2"><div class="flow-sub">2</div><div class="flow-icon">🌾</div><p>Rendam ujung akar dalam HCl 1N.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell16-3"><div class="flow-sub">3</div><div class="flow-icon">⏱️</div><p>Tunggu 10 menit.</p></div></div><div class="info-check" id="status16">Langkah saat ini: <strong>seret 🥛 Gelas Beker ke area kerja</strong></div></div></div>
+      <div class="right-col"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p><strong>Drag</strong> alat & bahan satu per satu, sesuai urutan!</p></div><div class="panel-box" style="flex:1;display:flex;flex-direction:column;"><div class="ptag blue"></div><div class="drop-zone-box" id="dz16" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop16(event)"><div class="dz-icon">📥</div><p>Drag gelas beker ke sini</p></div></div></div>
+    </div>
+    <div class="footer-bar-lab">
+      <button class="btn-nav-lab" onclick="prevPage()">⬅️ KEMBALI</button>
+      <div class="inv-panel"><div class="ptag teal">ALAT &amp; BAHAN</div><div class="inv-grid"><div class="inv-item" id="i16-gelas" data-item="gelas" draggable="true" ondragstart="event.dataTransfer.setData('text','gelas')"><div class="inv-icon-box">🥛</div><span class="inv-label">Gelas Beker</span></div><div class="inv-item" id="i16-hcl" data-item="hcl"><div class="inv-icon-box">🧪</div><span class="inv-label">HCl 1N</span></div><div class="inv-item" id="i16-akar" data-item="akar" draggable="true" ondragstart="event.dataTransfer.setData('text','akar')"><div class="inv-icon-box">🌾</div><span class="inv-label">Ujung Akar</span></div><div class="inv-item" id="i16-pipet" data-item="pipet"><div class="inv-icon-box">💧</div><span class="inv-label">Pipet</span></div><div class="inv-item" id="i16-timer" data-item="timer" draggable="true" ondragstart="event.dataTransfer.setData('text','timer')"><div class="inv-icon-box">⏱️</div><span class="inv-label">Timer</span></div><div class="inv-item" id="i16-tisu" data-item="tisu"><div class="inv-icon-box">🧻</div><span class="inv-label">Tisu</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;"><div class="tips-pill">🔔 Waktu fiksasi yang tepat sangat penting!</div><button class="btn-nav-lab primary" id="btn16next" onclick="nextPage()" disabled>LANJUT ➡️</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-17">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div class="logo-tag">🧪 LAB VIRTUAL</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div><div class="step-title-row"><div class="step-badge-big">3</div><div><h1 style="font-size:1.4rem;color:#093766;">Pencucian</h1><p style="font-size:0.85rem;color:#455a64;">Cuci dengan akuades <span class="highlight">2-3 kali</span>.</p></div></div><div class="tips-top">💡 Pembilasan yang tepat memastikan tidak ada sisa HCl.</div></div>
+    <div class="main-row">
+      <div class="left-col"><div class="panel-box"><div class="ptag cyan"></div><div class="flow-table"><div class="flow-cell" id="flowcell17-1"><div class="flow-sub">1</div><div class="flow-icon">🥛</div><p>Pindahkan dari HCl 1N.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell17-2"><div class="flow-sub">2</div><div class="flow-icon">💧</div><p>Rendam dalam akuades.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell17-3"><div class="flow-sub">3</div><div class="flow-icon">🔄</div><p>Ulangi 2-3 kali.</p></div></div><div class="info-check" id="status17">Langkah saat ini: <strong>seret 🥛 Gelas Beker ke area kerja</strong></div></div></div>
+      <div class="right-col"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p>Drag alat & bahan satu per satu, sesuai urutan!</p></div><div class="panel-box" style="flex:1;display:flex;flex-direction:column;"><div class="ptag blue"></div><div class="drop-zone-box" id="dz17" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDropSequence('dz17',event)"><div class="dz-icon">📥</div><p>Drag gelas beker ke sini</p></div></div></div>
+    </div>
+    <div class="footer-bar-lab">
+      <button class="btn-nav-lab" onclick="prevPage()">⬅️ KEMBALI</button>
+      <div class="inv-panel"><div class="ptag teal">ALAT &amp; BAHAN</div><div class="inv-grid"><div class="inv-item" id="i17-gelas" data-item="gelas" draggable="true" ondragstart="event.dataTransfer.setData('text','gelas')"><div class="inv-icon-box">🥛</div><span class="inv-label">Gelas Beker</span></div><div class="inv-item" id="i17-aqua" data-item="aqua" draggable="true" ondragstart="event.dataTransfer.setData('text','aqua')"><div class="inv-icon-box">💧</div><span class="inv-label">Akuades</span></div><div class="inv-item" id="i17-akar" data-item="akar" draggable="true" ondragstart="event.dataTransfer.setData('text','akar')"><div class="inv-icon-box">🌾</div><span class="inv-label">Ujung Akar</span></div><div class="inv-item" id="i17-pinset" data-item="pinset"><div class="inv-icon-box">🥢</div><span class="inv-label">Pinset</span></div><div class="inv-item" id="i17-pipet" data-item="pipet"><div class="inv-icon-box">💧</div><span class="inv-label">Pipet</span></div><div class="inv-item" id="i17-tisu" data-item="tisu"><div class="inv-icon-box">🧻</div><span class="inv-label">Tisu</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;"><div class="tips-pill">🔔 Pencucian 2-3 kali menjamin HCl hilang.</div><button class="btn-nav-lab primary" id="btn17next" onclick="nextPage()" disabled>LANJUT ➡️</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-18">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div class="logo-tag">🧪 LAB VIRTUAL</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div><div class="step-title-row"><div class="step-badge-big">4</div><div><h1 style="font-size:1.4rem;color:#093766;">Hidrolisis</h1><p style="font-size:0.82rem;color:#455a64;">Rendam dalam <span class="highlight">HCl 1N panas (±60°C)</span> selama <span class="highlight">5–7 menit</span>.</p></div></div><div class="tips-top">💡 Pastikan suhu ±60°C agar hidrolisis optimal.</div></div>
+    <div class="main-row">
+      <div class="left-col"><div class="panel-box"><div class="ptag cyan"></div><div class="flow-table"><div class="flow-cell" id="flowcell18-1"><div class="flow-sub">1</div><div class="flow-icon">🧪</div><p>Siapkan HCl 1N.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell18-2"><div class="flow-sub">2</div><div class="flow-icon">🔥</div><p>Panaskan ±60°C.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell18-3"><div class="flow-sub">3</div><div class="flow-icon">🌾</div><p>Rendam ujung akar.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell18-4"><div class="flow-sub">4</div><div class="flow-icon">⏱️</div><p>Diamkan 5–7 menit.</p></div></div><div class="info-alert" id="status18">⚠️ Langkah saat ini: <strong>seret 🧪 HCl 1N ke area kerja</strong></div></div></div>
+      <div class="right-col"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p>Drag alat & bahan satu per satu, sesuai urutan!</p></div><div class="panel-box" style="flex:1;display:flex;flex-direction:column;"><div class="ptag blue"></div><div class="drop-zone-box" id="dz18" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDropSequence('dz18',event)"><div class="dz-icon">📥</div><p>Drag item ke sini</p></div></div></div>
+    </div>
+    <div class="footer-bar-lab">
+      <button class="btn-nav-lab" onclick="prevPage()">⬅️ KEMBALI</button>
+      <div class="inv-panel"><div class="ptag teal">ALAT &amp; BAHAN</div><div class="inv-grid"><div class="inv-item" id="i18-gelas" data-item="gelas"><div class="inv-icon-box">🥛</div><span class="inv-label">Gelas Beker</span></div><div class="inv-item" id="i18-hcl" data-item="hcl" draggable="true" ondragstart="event.dataTransfer.setData('text','hcl')"><div class="inv-icon-box">🧪</div><span class="inv-label">HCl 1N</span></div><div class="inv-item" id="i18-akar" data-item="akar" draggable="true" ondragstart="event.dataTransfer.setData('text','akar')"><div class="inv-icon-box">🌾</div><span class="inv-label">Ujung Akar</span></div><div class="inv-item" id="i18-hot" data-item="hot" draggable="true" ondragstart="event.dataTransfer.setData('text','hot')"><div class="inv-icon-box">🎛️</div><span class="inv-label">Hotplate</span></div><div class="inv-item" id="i18-timer" data-item="timer" draggable="true" ondragstart="event.dataTransfer.setData('text','timer')"><div class="inv-icon-box">⏱️</div><span class="inv-label">Timer</span></div><div class="inv-item" id="i18-glove" data-item="glove"><div class="inv-icon-box">🧤</div><span class="inv-label">Sarung Tangan</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;"><div class="tips-pill">💡 Jangan biarkan larutan mendidih!</div><button class="btn-nav-lab primary" id="btn18next" onclick="nextPage()" disabled>LANJUT ➡️</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-19">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div class="logo-tag">🧪 LAB VIRTUAL</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div><div class="step-title-row"><div class="step-badge-big">5</div><div><h1 style="font-size:1.4rem;color:#093766;">Pencucian kembali</h1><p style="font-size:0.85rem;color:#455a64;">Cuci kembali dengan akuades <span class="highlight">2-3 kali</span>.</p></div></div><div class="tips-top">💡 Pencucian ulang memastikan tidak ada sisa HCl.</div></div>
+    <div class="main-row">
+      <div class="left-col"><div class="panel-box"><div class="ptag cyan"></div><div class="flow-table"><div class="flow-cell" id="flowcell19-1"><div class="flow-sub">1</div><div class="flow-icon">🥛</div><p>Masukkan ke akuades bersih.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell19-2"><div class="flow-sub">2</div><div class="flow-icon">🔄</div><p>Goyangkan perlahan.</p></div><div class="flow-arr">➔</div><div class="flow-cell" id="flowcell19-3"><div class="flow-sub">3</div><div class="flow-icon">♻️</div><p>Ulangi 2-3 kali.</p></div></div><div class="info-check" id="status19">✓ Langkah saat ini: <strong>seret 🥛 Gelas Beker ke area kerja</strong></div></div></div>
+      <div class="right-col"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p>Drag gelas beker satu per satu, sesuai urutan!</p></div><div class="panel-box" style="flex:1;display:flex;flex-direction:column;"><div class="ptag blue"></div><div class="drop-zone-box" id="dz19" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDropSequence('dz19',event)"><div class="dz-icon">📥</div><p>Drag gelas beker ke sini</p></div></div></div>
+    </div>
+    <div class="footer-bar-lab">
+      <button class="btn-nav-lab" onclick="prevPage()">⬅️ KEMBALI</button>
+      <div class="inv-panel"><div class="ptag teal">ALAT &amp; BAHAN</div><div class="inv-grid"><div class="inv-item" id="i19-gelas" data-item="gelas" draggable="true" ondragstart="event.dataTransfer.setData('text','gelas')"><div class="inv-icon-box">🥛</div><span class="inv-label">Gelas Beker</span></div><div class="inv-item" id="i19-aqua" data-item="aqua" draggable="true" ondragstart="event.dataTransfer.setData('text','aqua')"><div class="inv-icon-box">💧</div><span class="inv-label">Akuades</span></div><div class="inv-item" id="i19-akar" data-item="akar" draggable="true" ondragstart="event.dataTransfer.setData('text','akar')"><div class="inv-icon-box">🌾</div><span class="inv-label">Ujung Akar</span></div><div class="inv-item" id="i19-pinset" data-item="pinset"><div class="inv-icon-box">🥢</div><span class="inv-label">Pinset</span></div><div class="inv-item" id="i19-semprot" data-item="semprot"><div class="inv-icon-box">🧴</div><span class="inv-label">Botol Semprot</span></div><div class="inv-item" id="i19-tisu" data-item="tisu"><div class="inv-icon-box">🧻</div><span class="inv-label">Tisu</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;"><div class="tips-pill">🔔 Pencucian ulang yang baik memberikan hasil yang akurat.</div><button class="btn-nav-lab primary" id="btn19next" onclick="nextPage()" disabled>LANJUT ➡️</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-20">
+  <div class="lab-container">
+    <div class="lab-header-bar">
+      <div style="display:flex;align-items:center;gap:10px;"><div style="background:#c62828;color:white;font-size:1.6rem;font-weight:bold;width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;">6</div><div><h1 style="font-size:1.3rem;color:#093766;">Pewarnaan</h1><p style="font-size:0.78rem;color:#455a64;">Teteskan asetokarmin 2%, diamkan 10-15 menit.</p></div></div>
+      <div style="background:#fffde7;border:1px solid #fff59d;border-radius:8px;padding:7px;font-size:0.72rem;color:#5d4037;max-width:250px;">💡 Asetokarmin mewarnai kromosom agar mudah diamati.</div>
+      <button class="home-circle" onclick="goTo(2)">🏠</button>
+    </div>
+    <div style="display:flex;gap:12px;flex:1;overflow:hidden;">
+      <div style="flex:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="background:#f5f5f5;border:2px solid #ddd;border-radius:12px;padding:20px;width:100%;max-width:320px;">
+          <p style="font-size:0.75rem;color:#546e7a;margin-bottom:8px;text-align:center;font-weight:bold;">KACA OBJEK</p>
+          <div style="background:rgba(200,230,255,.4);border:2px solid #90caf9;border-radius:4px;height:100px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <div id="stain20" style="position:absolute;top:0;left:0;width:0;height:100%;background:rgba(180,0,50,.25);transition:width 1s;"></div>
+            <div id="specimen20" style="width:55px;height:7px;background:#a5d6a7;border-radius:4px;position:relative;z-index:2;transition:background .8s;"></div>
+          </div>
+        </div>
+        <button id="pipetteBtn" onclick="doStaining()" style="background:#d32f2f;color:white;border:3px solid #b71c1c;border-radius:12px;padding:12px 25px;font-size:1rem;font-weight:bold;cursor:pointer;">🧪 Teteskan Asetokarmin</button>
+        <div id="timerDisplay20" style="display:none;text-align:center;background:white;border-radius:12px;padding:12px 25px;border:2px solid #b2ebf2;"><div id="timerCount" style="font-size:2rem;font-weight:bold;color:#0288d1;">10:00</div><p style="font-size:0.75rem;color:#78909c;">Waktu Inkubasi</p></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:white;border-radius:12px;padding:14px;border:2px solid #b2ebf2;"><h3 style="color:#0288d1;margin-bottom:10px;font-size:0.88rem;">📋 INSTRUKSI</h3><ol style="padding-left:18px;"><li id="inst20-1" style="font-size:0.8rem;color:#455a64;margin-bottom:8px;">Letakkan ujung akar di atas kaca objek.</li><li id="inst20-2" style="font-size:0.8rem;color:#455a64;margin-bottom:8px;">Tetesi dengan asetokarmin 2%.</li><li id="inst20-3" style="font-size:0.8rem;color:#78909c;margin-bottom:8px;">Diamkan 10-15 menit.</li></ol></div>
+        <div style="background:white;border-radius:12px;padding:14px;border:2px solid #b2ebf2;flex:1;"><h3 style="color:#0288d1;margin-bottom:8px;font-size:0.88rem;">ℹ️ INFORMASI</h3><p style="font-size:0.78rem;color:#455a64;line-height:1.4;">Asetokarmin 2% mewarnai kromosom menjadi merah/ungu sehingga fase mitosis terlihat jelas.</p></div>
+      </div>
+    </div>
+    <div class="footer-bar-lab"><button class="btn-nav-lab" onclick="prevPage()">⬅ KEMBALI</button><div class="tips-pill">💡 Asetokarmin mewarnai sel agar struktur lebih jelas terlihat.</div><button class="btn-nav-lab primary" id="btn20next" onclick="nextPage()" disabled>LANJUT →</button></div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-21">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div style="display:flex;align-items:center;gap:10px;"><div style="background:#0191b4;color:white;font-size:1.6rem;font-weight:bold;width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;">7</div><div><h1 style="font-size:1.3rem;color:#093766;">Pemotongan meristem</h1><p style="font-size:0.78rem;color:#455a64;">Potong bagian meristem (± 1 mm).</p></div></div><div style="background:#fffde7;border:1px solid #fff59d;border-radius:8px;padding:7px;font-size:0.72rem;color:#5d4037;max-width:220px;">💡 Gunakan silet tajam, potongan ± 1 mm.</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div class="workspace-grid">
+      <div class="left-panel-lab"><div class="panel-box" style="flex:1;overflow:auto;"><div class="ptag cyan"></div><div class="steps-flow-v"><div class="step-item active" id="s21-1"><div class="step-num">1</div><p>Ambil ujung akar yang telah berwarna.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s21-2"><div class="step-num">2</div><p>Letakkan di atas kaca objek.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s21-3"><div class="step-num">3</div><p>Potong meristem (± 1 mm) dengan silet.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s21-4"><div class="step-num">4</div><p>Hasil potongan siap digunakan.</p></div></div><div class="alert-box" style="margin-top:10px;"><p>⚠️ Potongan terlalu tebal dapat memengaruhi hasil pengamatan.</p></div></div></div>
+      <div class="right-panel-lab"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p>Drag item ke area kerja secara berurutan!</p></div><div class="drop-zone-full" id="dz21" ondragover="event.preventDefault()" ondrop="handleDrop21(event)"><div id="dz21-placeholder" class="placeholder-text"><div style="font-size:2rem;">📥</div><p>Drag item ke sini</p></div><div id="sim21" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;gap:10px;flex-direction:column;"><div id="stage21-result" style="font-size:1rem;color:#093766;text-align:center;padding:10px;"></div></div></div></div>
+    </div>
+    <div style="margin-top:8px;"><div class="inv-row"><div class="ptag teal" style="position:absolute;top:-11px;left:12px;">ALAT &amp; BAHAN</div><div class="inv-item locked" id="i21-gelas"><div class="inv-icon-box">🥛</div><span class="inv-label">Gelas Beker</span></div><div class="inv-item" id="i21-akar" draggable="true" ondragstart="event.dataTransfer.setData('text','akar21')"><div class="inv-icon-box" style="color:green;">🌱</div><span class="inv-label">Ujung Akar</span></div><div class="inv-item locked" id="i21-slide" draggable="true" ondragstart="event.dataTransfer.setData('text','slide21')"><div class="inv-icon-box">🪟</div><span class="inv-label">Kaca Objek</span></div><div class="inv-item locked" id="i21-silet" draggable="true" ondragstart="event.dataTransfer.setData('text','silet21')"><div class="inv-icon-box">⚔️</div><span class="inv-label">Silet</span></div><div class="inv-item locked"><div class="inv-icon-box">🥢</div><span class="inv-label">Pinset</span></div><div class="inv-item locked"><div class="inv-icon-box">🖌️</div><span class="inv-label">Sikat Halus</span></div></div></div>
+    <div class="footer-bar-lab" style="margin-top:8px;"><button class="btn-nav-lab" onclick="prevPage()">← KEMBALI</button><div class="tips-pill">🔔 Potongan miring menyulitkan pengamatan.</div><button class="btn-nav-lab primary" id="btn21next" onclick="nextPage()" disabled>LANJUT →</button></div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-22">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div style="display:flex;align-items:center;gap:10px;"><div style="background:#0191b4;color:white;font-size:1.6rem;font-weight:bold;width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;">8</div><div><h1 style="font-size:1.3rem;color:#093766;">Squash</h1><p style="font-size:0.75rem;color:#455a64;max-width:400px;">Tekan perlahan agar sel menyebar. <span style="color:#c62828;">(Jangan terlalu kuat)</span></p></div></div><div style="background:#fffde7;border:1px solid #fff59d;border-radius:8px;padding:7px;font-size:0.72rem;color:#5d4037;max-width:200px;">💡 Tekan perlahan dan merata.</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div class="workspace-grid">
+      <div class="left-panel-lab"><div class="panel-box" style="flex:1;overflow:auto;"><div class="ptag cyan"></div><div class="steps-flow-v"><div class="step-item active" id="s22-1"><div class="step-num">1</div><p>Letakkan meristem di kaca objek.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s22-2"><div class="step-num">2</div><p>Tetesi asetokarmin.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s22-3"><div class="step-num">3</div><p>Tutup dengan kaca penutup.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s22-4"><div class="step-num">4</div><p>Tekan perlahan dengan pensil.</p></div><div class="step-arrow">↓</div><div class="step-item" id="s22-5"><div class="step-num">5</div><p>Sel menyebar dengan baik.</p></div></div><div class="alert-box yellow" style="margin-top:8px;"><p>⚠️ Jangan menekan terlalu kuat agar sel tidak pecah!</p></div></div></div>
+      <div class="right-panel-lab"><div class="instr-bub"><h3>👇 PETUNJUK INTERAKTIF</h3><p>Drag alat ke area kerja secara berurutan!</p></div><div class="drop-zone-full" id="dz22" ondragover="event.preventDefault()" ondrop="handleDrop22(event)"><div id="dz22-placeholder" class="placeholder-text"><div style="font-size:2rem;">📥</div><p>Drag item ke sini</p></div><div id="sim22" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px;"><div id="stage22-result" style="font-size:0.85rem;color:#093766;text-align:center;"></div></div></div></div>
+    </div>
+    <div style="margin-top:8px;"><div class="inv-row" style="position:relative;"><div class="ptag teal" style="position:absolute;top:-11px;left:12px;">ALAT &amp; BAHAN</div><div class="inv-item" id="i22-slide" draggable="true" ondragstart="event.dataTransfer.setData('text','slide22')"><div class="inv-icon-box">🪟</div><span class="inv-label">Kaca Objek</span></div><div class="inv-item locked" id="i22-aseto" draggable="true" ondragstart="event.dataTransfer.setData('text','aseto22')"><div class="inv-icon-box" style="color:red;">🧪</div><span class="inv-label">Asetokarmin</span></div><div class="inv-item locked" id="i22-meristem" draggable="true" ondragstart="event.dataTransfer.setData('text','mer22')"><div class="inv-icon-box">🥩</div><span class="inv-label">Meristem</span></div><div class="inv-item locked" id="i22-cover" draggable="true" ondragstart="event.dataTransfer.setData('text','cover22')"><div class="inv-icon-box">⬜</div><span class="inv-label">Kaca Penutup</span></div><div class="inv-item locked" id="i22-pencil" draggable="true" ondragstart="event.dataTransfer.setData('text','pencil22')"><div class="inv-icon-box">✏️</div><span class="inv-label">Pensil</span></div><div class="inv-item locked"><div class="inv-icon-box">🧻</div><span class="inv-label">Tisu</span></div></div></div>
+    <div class="footer-bar-lab" style="margin-top:8px;"><button class="btn-nav-lab" onclick="prevPage()">← KEMBALI</button><div class="tips-pill">🔔 Tekanan berlebih merusak sel.</div><button class="btn-nav-lab primary" id="btn22next" onclick="nextPage()" disabled>LANJUT →</button></div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-23">
+  <div class="lab-container">
+    <div class="lab-header-bar"><div style="display:flex;align-items:center;gap:10px;"><div style="background:#0191b4;color:white;font-size:1.6rem;font-weight:bold;width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;">9</div><div><h1 style="font-size:1.3rem;color:#093766;">Pengamatan</h1><p style="font-size:0.78rem;color:#455a64;">Amati di mikroskop perbesaran 100x lalu 400x.</p></div></div><div style="background:#fffde7;border:1px solid #fff59d;border-radius:8px;padding:7px;font-size:0.72rem;color:#5d4037;max-width:220px;">💡 Mulai dari 100x lalu 400x.</div><button class="home-circle" onclick="goTo(2)">🏠</button></div>
+    <div style="display:flex;gap:12px;flex:1;overflow:hidden;">
+      <div style="flex:1.3;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="panel-box" style="flex:1;overflow:auto;"><div class="ptag cyan"></div><div style="display:flex;gap:12px;align-items:flex-start;margin-top:5px;"><div style="font-size:3.5rem;text-align:center;">🔬</div><ol style="padding-left:18px;flex:1;"><li id="step23-1" style="font-size:0.8rem;color:#0288d1;font-weight:bold;margin-bottom:8px;">Letakkan preparat di meja mikroskop.</li><li id="step23-2" style="font-size:0.8rem;color:#78909c;margin-bottom:8px;">Atur fokus kasar lalu halus.</li><li id="step23-3" style="font-size:0.8rem;color:#78909c;margin-bottom:8px;">Amati pada 100x.</li><li id="step23-4" style="font-size:0.8rem;color:#78909c;margin-bottom:8px;">Ubah ke 400x dan amati detail.</li></ol></div></div>
+        <div style="background:white;border:2px solid #b2ebf2;border-radius:10px;padding:14px;margin-top:8px;position:relative;"><div class="ptag teal">KONTROL MIKROSKOP</div><div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:5px;"><div><div style="font-size:0.7rem;font-weight:bold;color:#0288d1;margin-bottom:4px;">Perbesaran</div><div style="display:flex;gap:6px;"><button id="btn23-100" onclick="setMag100()" disabled style="background:#f0f7fc;border:2px solid #b2ebf2;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;font-weight:bold;color:#0288d1;">100x</button><button id="btn23-400" onclick="setMag400()" disabled style="background:#f0f7fc;border:2px solid #b2ebf2;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;font-weight:bold;color:#0288d1;">400x</button></div></div><div onclick="clickCoarse()" id="knob-coarse" style="text-align:center;cursor:pointer;opacity:.4;"><div style="font-size:1.5rem;">⚙️</div><span style="font-size:0.6rem;color:#546e7a;">Fokus Kasar</span></div><div onclick="clickFine()" id="knob-fine" style="text-align:center;cursor:pointer;opacity:.4;"><div style="font-size:1.5rem;">⚙️</div><span style="font-size:0.6rem;color:#546e7a;">Fokus Halus</span></div><div onclick="toggleLamp()" id="btn-lampu" style="text-align:center;cursor:pointer;"><div style="font-size:1.5rem;">💡</div><span style="font-size:0.6rem;color:#546e7a;">Lampu</span></div></div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="instr-bub"><h3></h3><p>Klik untuk meletakkan preparat pada mikroskop.</p></div><div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;" id="dz23" ondragover="event.preventDefault()" ondrop="placePreparat()" onclick="placePreparat()"><div id="dz23-hint" style="text-align:center;color:#78909c;"><div style="font-size:2rem;">📥</div><p style="font-size:0.78rem;margin-top:5px;">Klik untuk meletakkan preparat</p></div><div id="lens-view" style="display:none;width:170px;height:170px;border-radius:50%;border:4px solid #37474f;background:#1a237e;position:relative;overflow:hidden;align-items:center;justify-content:center;"><div id="lens-blur" style="position:absolute;width:100%;height:100%;background:rgba(0,0,0,.7);border-radius:50%;transition:all .8s;z-index:2;"></div><div id="cells-view" style="position:absolute;width:80%;height:80%;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;opacity:0;transition:opacity .8s;z-index:1;"></div><div id="mag-label" style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.7);color:#fff;font-size:0.6rem;padding:2px 5px;border-radius:4px;z-index:3;">100x</div></div></div></div>
+    </div>
+    <div class="footer-bar-lab"><button class="btn-nav-lab" onclick="prevPage()">← KEMBALI</button><div style="display:flex;align-items:center;gap:10px;flex:1;justify-content:center;"><div id="preparat-token" draggable="true" ondragstart="event.dataTransfer.setData('text','preparat23')" onclick="placePreparat()" style="background:#e3f2fd;border:2px dashed #90caf9;border-radius:8px;padding:7px 14px;display:flex;align-items:center;gap:8px;cursor:grab;"><span style="font-size:1.2rem;">🪟</span><span style="font-size:0.8rem;font-weight:bold;color:#0288d1;">Preparat Sel</span></div><div class="tips-pill">🔔 Jangan memaksa fokus. Pastikan lensa tidak menyentuh preparat.</div></div><button class="btn-nav-lab primary" id="btn23next" onclick="nextPage()" disabled>LANJUT →</button></div>
+  </div>
+</div>
+
+<div class="page lab-page" id="page-24">
+  <div class="lab-container" style="background: #f8fbff; padding: 2.5vh 2vw; display: flex; flex-direction: column; gap: 1.5vh;">
+    
+    <div class="lab-header-bar" style="flex-shrink: 0; position:relative; z-index:10;">
+      <div class="logo-tag" style="font-size: 0.9rem; padding: 6px 15px;">🧪 LAB VIRTUAL</div>
+      <button class="home-circle" onclick="goTo(2)">🏠</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:15px; flex-shrink: 0;">
+      <div style="display:flex; align-items:center; gap:15px; flex:1.2;">
+        <div style="background:#093766; color:white; font-size:2.2rem; font-weight:bold; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">10</div>
+        <div>
+          <h1 style="font-size:1.6rem; color:#093766; margin-bottom:0;">Hasil pengamatan</h1>
+          <p style="font-size:0.8rem; color:#455a64; margin:5px 0 0;">Sel ujung akar tampak pada berbagai <strong style="color:#0288d1;">tahap mitosis</strong>.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex:1;">
+         <div style="background:white; border:2px solid #b2ebf2; border-radius:10px; padding:10px; display:flex; gap:10px; align-items:center; flex:1;">
+            <div style="font-size:1.5rem; color:#0288d1;">💡</div>
+            <div>
+               <div style="background:#0288d1; color:white; font-size:0.6rem; font-weight:bold; padding:3px 6px; border-radius:6px; display:inline-block; margin-bottom:2px;">TIPS</div>
+               <p style="font-size:0.65rem; color:#455a64; line-height:1.2; margin:0;">Amati bentuk kromosom.</p>
+            </div>
+         </div>
+         <div style="background:white; border:2px solid #b2ebf2; border-radius:10px; padding:10px; display:flex; gap:10px; align-items:center; flex:1;">
+            <div style="font-size:1.5rem; color:#093766;">👆</div>
+            <div>
+               <div style="background:#093766; color:white; font-size:0.6rem; font-weight:bold; padding:3px 6px; border-radius:6px; display:inline-block; margin-bottom:2px;">INTERAKTIF</div>
+               <p style="font-size:0.65rem; color:#455a64; line-height:1.2; margin:0;">Klik label di bawah ini!</p>
+            </div>
+         </div>
+      </div>
+    </div>
+
+    <div style="flex:1; min-height: 0; background:white; border:2px solid #90caf9; border-radius:15px; position:relative; display:flex; padding:25px 15px 15px; gap:20px; align-items:stretch; overflow:visible;">
+       <div style="position:absolute; top:-12px; left:25px; background:#0288d1; color:white; padding:4px 12px; border-radius:8px; font-weight:bold; font-size:0.75rem;">HASIL PENGAMATAN MIKROSKOP</div>
+       
+       <!-- Gambar mikroskop (kiri) — tidak scroll -->
+       <div style="flex:1; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-radius:10px;">
+          <img src="pengamatan.png" style="max-height:100%; max-width:100%; aspect-ratio:1/1; border-radius:10%; border:6px solid #333; object-fit:cover; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+       </div>
+
+       <!-- Panel kanan: scrollable agar semua penjelasan bisa dilihat -->
+       <div style="flex:1.2; display:flex; flex-direction:column; gap:10px; overflow-y:auto; padding-right:4px; padding-left:15px; scroll-behavior:smooth;">
+          <button onclick="tebakSel(this, 1)" style="background:white; border:2px solid #90caf9; border-radius:10px; padding:12px 10px 12px 30px; display:flex; align-items:flex-start; cursor:pointer; position:relative; text-align:left; outline:none; transition: background 0.2s; flex-shrink:0;">
+            <span style="background:#093766; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.9rem; position:absolute; left:-15px; top:12px; box-shadow:0 2px 5px rgba(0,0,0,0.2); flex-shrink:0;">1</span>
+            <span id="obs-t-1" style="font-size:0.85rem; color:#78909c; line-height:1.4;">Klik untuk menebak sel ini</span>
+          </button>
+          <button onclick="tebakSel(this, 2)" style="background:white; border:2px solid #90caf9; border-radius:10px; padding:12px 10px 12px 30px; display:flex; align-items:flex-start; cursor:pointer; position:relative; text-align:left; outline:none; transition: background 0.2s; flex-shrink:0;">
+            <span style="background:#093766; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.9rem; position:absolute; left:-15px; top:12px; box-shadow:0 2px 5px rgba(0,0,0,0.2); flex-shrink:0;">2</span>
+            <span id="obs-t-2" style="font-size:0.85rem; color:#78909c; line-height:1.4;">Klik untuk menebak sel ini</span>
+          </button>
+          <button onclick="tebakSel(this, 3)" style="background:white; border:2px solid #90caf9; border-radius:10px; padding:12px 10px 12px 30px; display:flex; align-items:flex-start; cursor:pointer; position:relative; text-align:left; outline:none; transition: background 0.2s; flex-shrink:0;">
+            <span style="background:#093766; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.9rem; position:absolute; left:-15px; top:12px; box-shadow:0 2px 5px rgba(0,0,0,0.2); flex-shrink:0;">3</span>
+            <span id="obs-t-3" style="font-size:0.85rem; color:#78909c; line-height:1.4;">Klik untuk menebak sel ini</span>
+          </button>
+          <button onclick="tebakSel(this, 4)" style="background:white; border:2px solid #90caf9; border-radius:10px; padding:12px 10px 12px 30px; display:flex; align-items:flex-start; cursor:pointer; position:relative; text-align:left; outline:none; transition: background 0.2s; flex-shrink:0;">
+            <span style="background:#093766; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.9rem; position:absolute; left:-15px; top:12px; box-shadow:0 2px 5px rgba(0,0,0,0.2); flex-shrink:0;">4</span>
+            <span id="obs-t-4" style="font-size:0.85rem; color:#78909c; line-height:1.4;">Klik untuk menebak sel ini</span>
+          </button>
+          <button onclick="tebakSel(this, 5)" style="background:white; border:2px solid #90caf9; border-radius:10px; padding:12px 10px 12px 30px; display:flex; align-items:flex-start; cursor:pointer; position:relative; text-align:left; outline:none; transition: background 0.2s; flex-shrink:0;">
+            <span style="background:#093766; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.9rem; position:absolute; left:-15px; top:12px; box-shadow:0 2px 5px rgba(0,0,0,0.2); flex-shrink:0;">5</span>
+            <span id="obs-t-5" style="font-size:0.85rem; color:#78909c; line-height:1.4;">Klik untuk menebak sel ini</span>
+          </button>
+       </div>
+    </div>
+
+    <div style="flex-shrink:0; display:flex; justify-content:space-between; align-items:center; gap:10px; height: 50px;">
+       <button class="btn-nav-lab" onclick="prevPage()" style="height:100%; display:flex; align-items:center; padding:0 15px; cursor:pointer; position:relative; z-index:10;">⬅ KEMBALI</button>
+       
+       <div style="background:#f0f7fc; border:1px solid #b2ebf2; border-radius:10px; padding:5px 15px; flex:1; display:flex; gap:10px; align-items:center; height:100%;">
+          <div style="font-size:1.5rem;">🔍</div>
+          <div>
+             <strong style="color:#0288d1; font-size:0.75rem;">Catatan:</strong>
+             <p style="font-size:0.65rem; color:#455a64; margin:0; line-height:1.2;">Warna merah = aktif membelah. Setiap sel beda tahap.</p>
+          </div>
+       </div>
+
+       <div style="background:#fffde7; border:1px solid #fff59d; border-radius:10px; padding:5px 15px; flex:1; display:flex; gap:10px; align-items:center; height:100%;">
+          <div style="font-size:1.5rem;">⚠️</div>
+          <div>
+             <strong style="color:#f57f17; font-size:0.75rem;">INGAT!</strong>
+             <p style="font-size:0.65rem; color:#455a64; margin:0; line-height:1.2;">Bentuk kromosom menentukan tahap mitosis.</p>
+          </div>
+       </div>
+
+       <button class="btn-nav-lab primary" onclick="nextPage()" style="height:100%; display:flex; align-items:center; padding:0 15px; cursor:pointer; position:relative; z-index:10;">LANJUT ➡</button>
+    </div>
+  </div>
+  
+  <script>
+    function tebakSel(btn, num) {
+      var data = [
+        {
+          nama: "Profase",
+          teks: "Kromosom (materi genetik) memadat (menggulung rapat) dan membran inti sel mulai menghilang.",
+          img: "prophase.png"
+        },
+        {
+          nama: "Metafase",
+          teks: "Kromosom berjajar di tengah (bidang ekuator) sel dan melekat pada mikrotubulus.",
+          img: "metaphase.png"
+        },
+        {
+          nama: "Anafase",
+          teks: "Kromatid berpisah dan bergerak ke ujung-ujung (kutub) sel yang berlawanan.",
+          img: "Anaphase.png"
+        },
+        {
+          nama: "Telofase",
+          teks: "Dua inti sel baru terbentuk. Kromosom kembali mengendur menjadi kromatin.",
+          img: "Telophase.png"
+        },
+        {
+          nama: "Interfase",
+          teks: "Fase persiapan pembelahan. Sel bertambah besar dan menggandakan DNA-nya.",
+          img: "interphase.png"
+        }
+      ];
+      
+      var textSpan = document.getElementById('obs-t-' + num);
+      if(textSpan) {
+        textSpan.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:6px; padding-top:2px;">
+            <strong style="color:#093766; font-size:1.05rem;">${data[num-1].nama}</strong>
+            <span style="font-size:0.75rem; color:#455a64; line-height:1.4;">${data[num-1].teks}</span>
+            <img src="${data[num-1].img}" alt="${data[num-1].nama}" style="width:75px; height:75px; border-radius:8px; border:2px solid #0288d1; object-fit:cover; margin-top:2px; background:white; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      btn.style.borderColor = '#0288d1';
+      btn.style.background = '#e3f2fd';
+      btn.style.alignItems = 'flex-start';
+
+      // Auto-scroll ke tombol yang diklik agar langsung terlihat
+      setTimeout(function() {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 50);
+    }
+  </script>
+</div>
+</div>
+
+<div class="page" id="page-25" style="background:linear-gradient(135deg,#1565c0,#0d47a1);align-items:center;justify-content:center;position:relative;">
+  <button onclick="goTo(2)" style="position:absolute;top:20px;left:20px;background:#ccff23;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem;">🏠</button>
+  <div style="background:linear-gradient(135deg,#1e88e5,#1565c0);border-radius:20px;padding:40px;display:flex;gap:40px;align-items:center;width:85%;max-width:800px;box-shadow:0 15px 40px rgba(0,0,0,.3);">
+    <div><h1 style="font-size:3.5rem;color:white;font-weight:900;line-height:1.1;">AYO<br>MULAI<br>QUIZ</h1><button onclick="goTo(26)" style="background:#00e676;color:#0d47a1;font-size:1.4rem;font-weight:900;border:none;border-radius:12px;padding:14px 35px;cursor:pointer;margin-top:20px;box-shadow:0 6px 0 #00a152;display:block;">START</button></div>
+    <div style="flex:1;border:4px solid rgba(255,255,255,.4);border-radius:16px;overflow:hidden;height:220px;"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600" style="width:100%;height:100%;object-fit:cover;"></div>
+  </div>
+  <div style="position:absolute;bottom:25px;display:flex;gap:15px;">
+    <button onclick="prevPage()" style="background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;cursor:pointer;color:white;font-size:1.1rem;">‹</button>
+    <button onclick="nextPage()" style="background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;cursor:pointer;color:white;font-size:1.1rem;">›</button>
+  </div>
+</div>
+
+<div class="page quiz-page" id="page-26">
+  <div class="quiz-container">
+    <div class="quiz-header-bar"><button onclick="goTo(2)" class="home-btn-q">🏠</button><div style="font-size:1rem;font-weight:bold;color:#1565c0;">QUIZ MITOSIS</div><div style="background:#e3f2fd;color:#1565c0;padding:6px 16px;border-radius:20px;font-weight:bold;">Soal 1/3</div></div>
+    <div class="question-box"><h2>PADA PRAKTIKUM MITOSIS UJUNG AKAR BAWANG MERAH, FUNGSI LARUTAN ASETOKARMIN 2% ADALAH ...</h2></div>
+    <div class="options-grid" id="opts25">
+      <button class="option-btn" onclick="answerQ25('A')">A. Menghentikan pembelahan sel</button>
+      <button class="option-btn" onclick="answerQ25('C')">C. Membersihkan kaca objek</button>
+      <button class="option-btn" onclick="answerQ25('B')">B. Mewarnai kromosom agar mudah diamati</button>
+      <button class="option-btn" onclick="answerQ25('D')">D. Memperbesar bayangan sel</button>
+    </div>
+    <div class="quiz-footer-bar"><button class="btn-quiz-nav" onclick="prevPage()">‹</button><div id="result25" class="quiz-result"></div><button class="btn-quiz-nav" onclick="nextPage()">›</button></div>
+  </div>
+</div>
+
+<div class="page quiz-page" id="page-27">
+  <div class="quiz-container">
+    <div class="quiz-header-bar"><button onclick="goTo(2)" class="home-btn-q">🏠</button><div style="font-size:1rem;font-weight:bold;color:#1565c0;">QUIZ MITOSIS</div><div style="background:#e3f2fd;color:#1565c0;padding:6px 16px;border-radius:20px;font-weight:bold;">Soal 2/3</div></div>
+    <div class="question-box"><h2>TAHAP MITOSIS YANG DITANDAI DENGAN KROMOSOM BERJAJAR DI BIDANG EKUATOR SEL ADALAH ...</h2></div>
+    <div class="options-grid" id="opts26">
+      <button class="option-btn" onclick="answerQ26('A')">A. Profase</button>
+      <button class="option-btn" onclick="answerQ26('C')">C. Metafase</button>
+      <button class="option-btn" onclick="answerQ26('B')">B. Anafase</button>
+      <button class="option-btn" onclick="answerQ26('D')">D. Telofase</button>
+    </div>
+    <div class="quiz-footer-bar"><button class="btn-quiz-nav" onclick="prevPage()">‹</button><div id="result26" class="quiz-result"></div><button class="btn-quiz-nav" onclick="nextPage()">›</button></div>
+  </div>
+</div>
+
+<div class="page quiz-page" id="page-28">
+  <div class="quiz-container">
+    <div class="quiz-header-bar"><button onclick="goTo(2)" class="home-btn-q">🏠</button><div style="font-size:1rem;font-weight:bold;color:#1565c0;">QUIZ MITOSIS</div><div style="background:#e3f2fd;color:#1565c0;padding:6px 16px;border-radius:20px;font-weight:bold;">Soal 3/3</div></div>
+    <div class="question-box"><h2>MENGAPA PREPARAT DITEKAN PERLAHAN SAAT PROSES SQUASH?</h2></div>
+    <div class="options-grid" id="opts27">
+      <button class="option-btn" onclick="answerQ27('A')">A. Agar kaca objek cepat pecah</button>
+      <button class="option-btn" onclick="answerQ27('C')">C. Agar jaringan menyebar dan sel mudah diamati</button>
+      <button class="option-btn" onclick="answerQ27('B')">B. Agar sel tetap menggumpal</button>
+      <button class="option-btn" onclick="answerQ27('D')">D. Agar warna asetokarmin hilang</button>
+    </div>
+    <div class="quiz-footer-bar"><button class="btn-quiz-nav" onclick="prevPage()">‹</button><div id="result27" class="quiz-result"></div><button class="btn-quiz-nav" onclick="nextPage()">›</button></div>
+  </div>
+</div>
+
+<div class="page" id="page-29" style="background:linear-gradient(135deg,#1565c0,#0d47a1);align-items:center;justify-content:center;position:relative;">
+  <button onclick="goTo(2)" style="position:absolute;top:20px;right:20px;background:#ccff23;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem;">🏠</button>
+  <div style="background:white;border-radius:20px;padding:40px;display:flex;gap:40px;align-items:center;width:85%;max-width:800px;box-shadow:0 15px 40px rgba(0,0,0,.3);">
+    <div style="flex:1;border-radius:16px;overflow:hidden;height:250px;border:3px solid #e3f2fd;"><img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=600" style="width:100%;height:100%;object-fit:cover;"></div>
+    <div><h1 style="font-size:2.5rem;color:#0d47a1;line-height:1.3;font-weight:900;">Thank You<br>And See You<br>at The Next<br>Practicum</h1><button onclick="goTo(1)" style="background:#1565c0;color:white;border:none;border-radius:12px;padding:12px 30px;font-size:1rem;cursor:pointer;margin-top:20px;font-weight:bold;">🏠 Ke Halaman Awal</button></div>
+  </div>
+  <div style="position:absolute;bottom:25px;display:flex;gap:15px;"><button onclick="prevPage()" style="background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;cursor:pointer;color:white;font-size:1.1rem;">‹</button></div>
+</div>
+
+<!-- ===== HALAMAN 29: PENUTUP ===== -->
+<div class="page" id="page-29" style="background:linear-gradient(135deg,#1565c0,#0d47a1);align-items:center;justify-content:center;position:relative;">
+  <button onclick="goTo(2)" style="position:absolute;top:20px;right:20px;background:#ccff23;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem;">🏠</button>
+  <div style="background:white;border-radius:20px;padding:40px;display:flex;gap:40px;align-items:center;width:85%;max-width:800px;box-shadow:0 15px 40px rgba(0,0,0,.3);">
+    <div style="flex:1;border-radius:16px;overflow:hidden;height:250px;border:3px solid #e3f2fd;"><img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=600" style="width:100%;height:100%;object-fit:cover;"></div>
+    <div><h1 style="font-size:2.5rem;color:#0d47a1;line-height:1.3;font-weight:900;">Thank You<br>And See You<br>at The Next<br>Practicum</h1><button onclick="goTo(1)" style="background:#1565c0;color:white;border:none;border-radius:12px;padding:12px 30px;font-size:1rem;cursor:pointer;margin-top:20px;font-weight:bold;">🏠 Ke Halaman Awal</button></div>
+  </div>
+  <div style="position:absolute;bottom:25px;display:flex;gap:15px;"><button onclick="prevPage()" style="background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;cursor:pointer;color:white;font-size:1.1rem;">‹</button></div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
